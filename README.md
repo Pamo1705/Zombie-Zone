@@ -1,3 +1,61 @@
-# Zombie Zone
+# 🧟 Zombie Zone
 
-A browser-based zombie survival game.
+Ein schnelles, eigenständiges **Top-Down-Zombie-Survival-Spiel** für Desktop und Smartphone. Das Spiel läuft ohne Installation direkt im Browser und benötigt keine externen Bibliotheken.
+
+## Spielen
+
+**[Spiel starten – index.html](./index.html)**
+
+### Lokal starten
+1. Repository herunterladen oder klonen.
+2. Im Projektordner einen lokalen Webserver starten, z. B. mit `python -m http.server 8000`.
+3. Im Browser `http://localhost:8000` öffnen.
+
+Alternativ kannst du das Repository über GitHub Pages veröffentlichen: **Settings → Pages**, Branch `main` und Ordner `/ (root)` auswählen.
+
+## Steuerung
+
+| Aktion | PC | Smartphone / Tablet |
+|---|---|---|
+| Bewegen | WASD oder Pfeiltasten | Virtueller Joystick links |
+| Zielen | Maus bewegen | Automatisches Zielen auf den nächsten Zombie |
+| Schießen | Mausklick halten oder Leertaste | FEUER-Taste gedrückt halten |
+| Pause | Escape oder Pause-Schaltfläche | Pause-Schaltfläche |
+
+## Spielmechaniken
+
+- Zombies erscheinen außerhalb des Bildschirms und verfolgen dich.
+- Normale Zombies und stärkere Brutes mit mehr Lebenspunkten.
+- Treffer, Lebensanzeige, Gegner-Lebensbalken und Trefferpartikel.
+- XP-Kugeln einsammeln, Level aufsteigen und aus zufälligen Verbesserungen wählen.
+- Schaden, Feuerrate, Bewegung, Projektiltempo und maximales Leben verbessern.
+- Die Gegnerwellen werden mit der Zeit schwieriger.
+
+## Technik & Performance
+
+- HTML5 Canvas und Vanilla JavaScript – keine Frameworks oder externen Bibliotheken.
+- Canvas-Auflösung wird an die Display-Pixeldichte angepasst (maximal 1,65×), um GPU- und Speicherlast zu begrenzen.
+- Delta-Time-basierte Bewegung mit begrenztem Zeitschritt für stabileres Verhalten bei schwankender Bildrate.
+- Begrenzte Anzahl aktiver Gegner und Partikel; einfache Zeichenoperationen statt schwerer DOM-Animationen.
+- Responsive Vollbildfläche, Touch-Steuerung, Pointer Events und Safe-Area-Abstände für Geräte mit Notch.
+- Bei Wechsel in einen Hintergrund-Tab wird automatisch pausiert.
+
+## Browser-Kompatibilität
+
+Empfohlen werden aktuelle Versionen von Chrome, Edge, Firefox und Safari mit HTML5 Canvas und Pointer Events. Auf Mobilgeräten bietet das Querformat mehr Sichtfläche.
+
+## Projektstruktur
+
+```
+.
+├── index.html   # Spiel, Darstellung, Eingabe und Spiel-Logik
+└── README.md    # Dokumentation
+```
+
+## Hinweise
+
+Das Projekt ist ein eigenständiges Spiel aus dem Arena-/Zombie-Survival-Genre und verwendet keine fremden Spiel-Assets. Die tatsächliche Bildrate hängt von Browser, Gerät und Energiesparmodus ab; die Qualitätsbegrenzungen sind bewusst konservativ gewählt.
+
+## Lizenz
+
+Es ist noch keine separate Lizenz festgelegt. Vor Weiterverwendung oder Veröffentlichung bitte eine passende Lizenz ergänzen.
