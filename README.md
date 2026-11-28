@@ -24,7 +24,7 @@ Das Hauptmenü erklärt die Bedienung kurz in einem gemeinsamen Text für PC und
 |---|---|---|
 | Bewegen | WASD oder Pfeiltasten | Virtueller Joystick links |
 | Zielen | Maus bewegen; ohne Mausbewegung automatisches Ziel | Automatisches Zielen auf den nächsten Zombie |
-| Schießen | Mausklick halten oder Leertaste | FEUER-Taste gedrückt halten |
+| Schießen | Mausklick oder Leertaste (jeweils ein Schuss) | FEUER-Taste antippen (je Tipp ein Schuss) |
 | Pause | Escape oder Pause-Schaltfläche | Pause-Schaltfläche |
 
 ## Spielmechaniken
@@ -38,7 +38,7 @@ Das Hauptmenü erklärt die Bedienung kurz in einem gemeinsamen Text für PC und
 - Treffer, Lebensanzeige, Gegner-Lebensbalken und Trefferpartikel.
 - Jeder besiegte Zombie lässt XP-Kugeln fallen: einsammeln, Level aufsteigen und bei jedem Level-up eine von drei zufälligen Verbesserungen wählen.
 - Defensive Upgrades: Energieschild, Schadensreduzierung durch Rüstung, Lebensregeneration und zusätzliche maximale Lebenspunkte.
-- Kein automatisches Schießen: Du löst jeden Schuss selbst aus. Das automatische Zielen auf den nächsten Zombie bleibt erhalten. Auf PC wird mit Mausklick oder Leertaste geschossen, mobil über die FEUER-Taste.
+- Kein automatisches Schießen: Du löst jeden Schuss einzeln per Mausklick, Leertaste oder FEUER-Taste aus; Gedrückthalten feuert nicht automatisch weiter. Das automatische Zielen auf den nächsten Zombie bleibt erhalten.
 - Spieler-Skins verändern mehrere Farbbereiche des bestehenden Charakters (Jacke, Hose, Rucksack und Akzente).
 - XP-Kugeln werden in einem großen Umkreis angezogen und fliegen magnetisch zum Spieler.
 - Schaden, Feuerrate, Bewegung, Projektiltempo und Verteidigung verbessern.
