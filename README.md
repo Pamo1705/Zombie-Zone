@@ -17,10 +17,13 @@ Alternativ kannst du das Repository über GitHub Pages veröffentlichen: **Setti
 
 ## Steuerung
 
+Das Hauptmenü erklärt die Bedienung kurz in einem gemeinsamen Text für PC und Smartphone. Der Start wird über die Schaltfläche **ÜBERLEBEN** ausgelöst; eine doppelte Run-Start-Schaltfläche gibt es nicht mehr.
+
+
 | Aktion | PC | Smartphone / Tablet |
 |---|---|---|
 | Bewegen | WASD oder Pfeiltasten | Virtueller Joystick links |
-| Zielen | Maus bewegen | Automatisches Zielen auf den nächsten Zombie |
+| Zielen | Maus bewegen; ohne Mausbewegung automatisches Ziel | Automatisches Zielen auf den nächsten Zombie |
 | Schießen | Mausklick halten oder Leertaste | FEUER-Taste gedrückt halten |
 | Pause | Escape oder Pause-Schaltfläche | Pause-Schaltfläche |
 
@@ -31,13 +34,14 @@ Alternativ kannst du das Repository über GitHub Pages veröffentlichen: **Setti
 - XP-Kugeln werden ebenfalls an Gebäuden geblockt und bewegen sich nicht durch Häuser hindurch.
 - Spieler und Zombies kollidieren mit Gebäuden; Bewegung gleitet an Hindernissen entlang.
 - Projektile werden von Mauern gestoppt – nutze sie als Deckung.
-- Normale Zombies und stärkere Brutes mit mehr Lebenspunkten.
+- Normale Zombies und stärkere Brutes mit mehr Lebenspunkten. Die Zombies laufen etwas schneller als der Spieler und können ihn einholen.
 - Treffer, Lebensanzeige, Gegner-Lebensbalken und Trefferpartikel.
 - Jeder besiegte Zombie lässt XP-Kugeln fallen: einsammeln, Level aufsteigen und bei jedem Level-up eine von drei zufälligen Verbesserungen wählen.
-- Automatischer Raketenwerfer mit zielsuchenden Raketen und Flächenschaden.
-- Rotierende Sägeblätter, die Zombies in deiner Nähe automatisch verletzen.
 - Defensive Upgrades: Energieschild, Schadensreduzierung durch Rüstung, Lebensregeneration und zusätzliche maximale Lebenspunkte.
-- Schaden, Feuerrate, Bewegung, Projektiltempo, Raketen, Sägeblätter und Verteidigung verbessern.
+- Kein automatisches Schießen: Du löst jeden Schuss selbst aus. Das automatische Zielen auf den nächsten Zombie bleibt erhalten. Auf PC wird mit Mausklick oder Leertaste geschossen, mobil über die FEUER-Taste.
+- Spieler-Skins verändern mehrere Farbbereiche des bestehenden Charakters (Jacke, Hose, Rucksack und Akzente).
+- XP-Kugeln werden in einem großen Umkreis angezogen und fliegen magnetisch zum Spieler.
+- Schaden, Feuerrate, Bewegung, Projektiltempo und Verteidigung verbessern.
 - Münzen als Run-Belohnung: Für jeden Kill gibt es eine Münze, zusätzliche Münzen gibt es für erreichte Wellen. Die Belohnung wird am Ende eines Runs gutgeschrieben.
 - Shop im Hauptmenü mit kaufbaren und dauerhaft gespeicherten Farb-Themes (z. B. Neon-Nacht, Staubstadt, Giftzone) und Spieler-Skins.
 - Gekaufte Themes und Skins können im Shop jederzeit ausgerüstet werden. Münzstand und Käufe bleiben lokal im Browser gespeichert.
