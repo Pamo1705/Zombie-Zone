@@ -4,7 +4,9 @@ Ein schnelles, eigenständiges **Top-Down-Zombie-Survival-Spiel** für Desktop u
 
 ## Spielen
 
-**[Spiel starten – index.html](./index.html)**
+[▶️ **PLAY NOW – Zombie Zone starten**](https://pamo1705.github.io/Zombie-Zone/)
+
+Oder den Quellcode ansehen: [index.html](./index.html).
 
 ### Lokal starten
 1. Repository herunterladen oder klonen.
@@ -24,7 +26,9 @@ Alternativ kannst du das Repository über GitHub Pages veröffentlichen: **Setti
 
 ## Spielmechaniken
 
-- Zombies erscheinen außerhalb des Bildschirms und verfolgen dich.
+- Zombies erscheinen außerhalb des Bildschirms, verfolgen dich und versuchen, sich gegenseitig nicht zu überlagern.
+- Spieler und Zombies kollidieren mit Mauern; Bewegung gleitet an Hindernissen entlang.
+- Projektile werden von Mauern gestoppt – nutze sie als Deckung.
 - Normale Zombies und stärkere Brutes mit mehr Lebenspunkten.
 - Treffer, Lebensanzeige, Gegner-Lebensbalken und Trefferpartikel.
 - XP-Kugeln einsammeln, Level aufsteigen und aus zufälligen Verbesserungen wählen.
@@ -35,7 +39,8 @@ Alternativ kannst du das Repository über GitHub Pages veröffentlichen: **Setti
 
 - HTML5 Canvas und Vanilla JavaScript – keine Frameworks oder externen Bibliotheken.
 - Canvas-Auflösung wird an die Display-Pixeldichte angepasst (maximal 1,65×), um GPU- und Speicherlast zu begrenzen.
-- Delta-Time-basierte Bewegung mit begrenztem Zeitschritt für stabileres Verhalten bei schwankender Bildrate.
+- Delta-Time-basierte Bewegung mit begrenztem Zeitschritt, Beschleunigung und Reibung für kontrollierteres Bewegungsverhalten.
+- Kollisionsprüfung mit Gleiten entlang von Mauern sowie einfache Zombie-Abstandssteuerung gegen Gegner-Staus.
 - Begrenzte Anzahl aktiver Gegner und Partikel; einfache Zeichenoperationen statt schwerer DOM-Animationen.
 - Responsive Vollbildfläche, Touch-Steuerung, Pointer Events und Safe-Area-Abstände für Geräte mit Notch.
 - Bei Wechsel in einen Hintergrund-Tab wird automatisch pausiert.
