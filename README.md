@@ -27,7 +27,9 @@ Alternativ kannst du das Repository über GitHub Pages veröffentlichen: **Setti
 ## Spielmechaniken
 
 - Zombies erscheinen außerhalb des Bildschirms, verfolgen dich und versuchen, sich gegenseitig nicht zu überlagern.
-- Spieler und Zombies kollidieren mit Mauern; Bewegung gleitet an Hindernissen entlang.
+- Neue Stadtkarte mit mehreren Gebäudeblöcken, Innenhöfen und Straßenkreuzungen: Gebäude sind feste Hindernisse und können weder vom Spieler noch von Zombies betreten werden.
+- XP-Kugeln werden ebenfalls an Gebäuden geblockt und bewegen sich nicht durch Häuser hindurch.
+- Spieler und Zombies kollidieren mit Gebäuden; Bewegung gleitet an Hindernissen entlang.
 - Projektile werden von Mauern gestoppt – nutze sie als Deckung.
 - Normale Zombies und stärkere Brutes mit mehr Lebenspunkten.
 - Treffer, Lebensanzeige, Gegner-Lebensbalken und Trefferpartikel.
@@ -36,6 +38,9 @@ Alternativ kannst du das Repository über GitHub Pages veröffentlichen: **Setti
 - Rotierende Sägeblätter, die Zombies in deiner Nähe automatisch verletzen.
 - Defensive Upgrades: Energieschild, Schadensreduzierung durch Rüstung, Lebensregeneration und zusätzliche maximale Lebenspunkte.
 - Schaden, Feuerrate, Bewegung, Projektiltempo, Raketen, Sägeblätter und Verteidigung verbessern.
+- Münzen als Run-Belohnung: Für jeden Kill gibt es eine Münze, zusätzliche Münzen gibt es für erreichte Wellen. Die Belohnung wird am Ende eines Runs gutgeschrieben.
+- Shop im Hauptmenü mit kaufbaren und dauerhaft gespeicherten Farb-Themes (z. B. Neon-Nacht, Staubstadt, Giftzone) und Spieler-Skins.
+- Gekaufte Themes und Skins können im Shop jederzeit ausgerüstet werden. Münzstand und Käufe bleiben lokal im Browser gespeichert.
 - Die Gegnerwellen werden mit der Zeit schwieriger.
 
 ## Technik & Performance
@@ -45,8 +50,13 @@ Alternativ kannst du das Repository über GitHub Pages veröffentlichen: **Setti
 - Delta-Time-basierte Bewegung mit begrenztem Zeitschritt, Beschleunigung und Reibung für kontrollierteres Bewegungsverhalten.
 - Kollisionsprüfung mit Gleiten entlang von Mauern sowie einfache Zombie-Abstandssteuerung gegen Gegner-Staus.
 - Begrenzte Anzahl aktiver Gegner und Partikel; einfache Zeichenoperationen statt schwerer DOM-Animationen.
-- Responsive Vollbildfläche, Touch-Steuerung, Pointer Events und Safe-Area-Abstände für Geräte mit Notch.
+- Responsive Spielfläche mit optionalem Fullscreen-Button (sofern vom Browser unterstützt), Touch-Steuerung, Pointer Events und Safe-Area-Abstände für Geräte mit Notch.
+- Mobile Auswahl-/Long-Press-Schutz: Textmarkierung, Ziehen und Browser-Kontextmenü werden auf dem Spielfeld unterbunden, damit beim Spielen nicht versehentlich der Bildschirm blau markiert wird.
 - Bei Wechsel in einen Hintergrund-Tab wird automatisch pausiert.
+
+## Münzen, Shop & gespeicherte Inhalte
+
+Münzen, freigeschaltete Designs und die aktuell ausgerüsteten Cosmetics werden über `localStorage` auf dem jeweiligen Gerät gespeichert. Sie werden nicht automatisch zwischen Geräten oder Browsern synchronisiert. Wenn der Browser lokale Websitedaten löscht, kann dieser Spielstand verloren gehen.
 
 ## Browser-Kompatibilität
 
