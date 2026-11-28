@@ -154,6 +154,7 @@ joyEl.addEventListener('pointerdown',e=>{e.preventDefault();joy.id=e.pointerId;j
 const fire=$('fire');fire.addEventListener('pointerdown',e=>{e.preventDefault();fire.setPointerCapture(e.pointerId);const target=nearest();if(target)player.angle=Math.atan2(target.y-player.y,target.x-player.x);shoot();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='playing')pause();});
 document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('selectstart',e=>e.preventDefault());document.addEventListener('dragstart',e=>e.preventDefault());
+let lastTouchEnd=0;document.addEventListener('touchend',e=>{const now=Date.now(),target=e.target;if(now-lastTouchEnd<320&&!target.closest('button,#joystick,#fire'))e.preventDefault();lastTouchEnd=now;},{passive:false});
 loadSave();refreshWallet();reset();
 draw();
 })();
