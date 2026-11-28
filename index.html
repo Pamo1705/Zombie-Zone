@@ -50,7 +50,7 @@ h1,h2,p{margin-top:0}p{color:#c2d0c3;line-height:1.55}.primary{border:0;border-r
 <section class="overlay" id="startScreen">
  <div class="panel">
   <div class="eyebrow">Ein letzter Tag in der Quarantänezone</div><div class="logo">ZOMBIE<br>ZONE</div>
-  <p>Die Horde kommt. Bleib in Bewegung, sammle Erfahrung und werde stärker. Wie lange hältst du durch?</p>
+  <p>Die Horde kommt. Bleib in Bewegung, nutze Deckung hinter Mauern, sammle Erfahrung und werde stärker. Wie lange hältst du durch?</p>
   <div class="controls">
    <div class="control"><b>⌨️ PC</b>WASD / Pfeiltasten bewegen<br>Maus zielen · Mausklick halten oder Leertaste feuern</div>
    <div class="control"><b>📱 Mobil</b>Linker Joystick bewegen<br>FEUER-Taste gedrückt halten</div>
@@ -72,11 +72,15 @@ const ui={health:$('healthFill'),wave:$('wave'),level:$('level'),kills:$('kills'
 const coarse=matchMedia('(pointer:coarse)').matches;
 let W=0,H=0,dpr=1,last=0,raf=0,state='menu',worldTime=0,spawnTimer=0,shake=0;
 const keys=new Set(),pointer={x:0,y:0,down:false,active:false},joy={x:0,y:0,id:null,originX:0,originY:0};
+const walls=[];
+function buildWalls(){walls.length=0;const specs=[[.16,.22,.19,.055],[.65,.18,.18,.06],[.12,.68,.22,.055],[.68,.7,.2,.06],[.42,.08,.07,.15],[.52,.78,.07,.14],[.38,.42,.09,.055]];for(const [x,y,w,h] of specs){const wall={x:x*W,y:y*H,w:w*W,h:h*H};if(!(W>700&&wall.x<W*.44&&wall.x+wall.w>W*.44&&wall.y<H*.4&&wall.y+wall.h>H*.4))walls.push(wall);}}
+function circleHitsWall(x,y,r,wall){const px=clamp(x,wall.x,wall.x+wall.w),py=clamp(y,wall.y,wall.y+wall.h);return (x-px)**2+(y-py)**2<r*r;}
+function moveWithWalls(entity,dx,dy){let nx=clamp(entity.x+dx,entity.r,W-entity.r);if(!walls.some(w=>circleHitsWall(nx,entity.y,entity.r,w)))entity.x=nx;let ny=clamp(entity.y+dy,entity.r,H-entity.r);if(!walls.some(w=>circleHitsWall(entity.x,ny,entity.r,w)))entity.y=ny;}
 let player,enemies=[],bullets=[],enemyShots=[],orbs=[],particles=[],wave=1,kills=0,level=1,xp=0,xpNeed=8,damage=24,fireRate=.32,bulletSpeed=650,moveSpeed=245,maxHp=100,shotTimer=0,invuln=0;
 const rand=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),dist2=(a,b)=>{const x=a.x-b.x,y=a.y-b.y;return x*x+y*y;};
-function resize(){const oldW=W,oldH=H;W=Math.max(1,innerWidth);H=Math.max(1,innerHeight);dpr=Math.min(devicePixelRatio||1,1.65);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);if(player&&oldW&&oldH){player.x+=(W-oldW)/2;player.y+=(H-oldH)/2;}if(!pointer.active){pointer.x=W/2;pointer.y=H/2;}}
+function resize(){const oldW=W,oldH=H;W=Math.max(1,innerWidth);H=Math.max(1,innerHeight);dpr=Math.min(devicePixelRatio||1,1.65);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);if(player&&oldW&&oldH){player.x+=(W-oldW)/2;player.y+=(H-oldH)/2;}buildWalls();if(!pointer.active){pointer.x=W/2;pointer.y=H/2;}}
 addEventListener('resize',resize,{passive:true});resize();
-function reset(){player={x:W/2,y:H/2,r:15,hp:maxHp,maxHp,angle:0};enemies=[];bullets=[];enemyShots=[];orbs=[];particles=[];wave=1;kills=0;level=1;xp=0;xpNeed=8;damage=24;fireRate=.32;bulletSpeed=650;moveSpeed=245;maxHp=100;shotTimer=0;invuln=0;spawnTimer=.6;worldTime=0;shake=0;updateHud();}
+function reset(){player={x:W/2,y:H/2,r:14,hp:maxHp,maxHp,angle:0,vx:0,vy:0};enemies=[];bullets=[];enemyShots=[];orbs=[];particles=[];wave=1;kills=0;level=1;xp=0;xpNeed=8;damage=24;fireRate=.32;bulletSpeed=650;moveSpeed=245;maxHp=100;shotTimer=0;invuln=0;spawnTimer=.6;worldTime=0;shake=0;updateHud();}
 function show(which){for(const k of ['start','upgrade','pause','over'])ui[k].classList.toggle('hidden',k!==which);ui.hud.style.display=which==='start'?'none':'flex';}
 function start(){reset();state='playing';show(null);last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}
 function pause(){if(state!=='playing')return;state='paused';show('pause');}
@@ -99,14 +103,16 @@ function levelUp(){level++;xp-=xpNeed;xpNeed=Math.ceil(xpNeed*1.32+2);state='upg
 function gainXp(n){xp+=n;while(xp>=xpNeed&&state==='playing'){levelUp();break;}updateHud();}
 function update(dt){
  worldTime+=dt;shotTimer=Math.max(0,shotTimer-dt);invuln=Math.max(0,invuln-dt);shake=Math.max(0,shake-dt*20);
- const dx=(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0)+joy.x;
- const dy=(keys.has('s')||keys.has('arrowdown')?1:0)-(keys.has('w')||keys.has('arrowup')?1:0)+joy.y;
- const len=Math.hypot(dx,dy)||1;player.x=clamp(player.x+dx/Math.max(1,len)*moveSpeed*dt,player.r,W-player.r);player.y=clamp(player.y+dy/Math.max(1,len)*moveSpeed*dt,player.r,H-player.r);
+ const rawX=(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0)+joy.x;
+ const rawY=(keys.has('s')||keys.has('arrowdown')?1:0)-(keys.has('w')||keys.has('arrowup')?1:0)+joy.y;
+ const inputLen=Math.hypot(rawX,rawY),ix=inputLen>1?rawX/inputLen:rawX,iy=inputLen>1?rawY/inputLen:rawY;
+ const accel=moveSpeed*8,friction=Math.exp(-9*dt);player.vx=(player.vx+ix*accel*dt)*friction;player.vy=(player.vy+iy*accel*dt)*friction;
+ const vmax=moveSpeed,vl=Math.hypot(player.vx,player.vy);if(vl>vmax){player.vx=player.vx/vl*vmax;player.vy=player.vy/vl*vmax;}moveWithWalls(player,player.vx*dt,player.vy*dt);
  const target=nearest();if(pointer.active){player.angle=Math.atan2(pointer.y-player.y,pointer.x-player.x);}else if(target){player.angle=Math.atan2(target.y-player.y,target.x-player.x);}
  if(pointer.down||keys.has(' ')||$('fire').dataset.down==='1'){if(!pointer.active&&target)player.angle=Math.atan2(target.y-player.y,target.x-player.x);shoot();}
  spawnTimer-=dt;if(spawnTimer<=0){spawnEnemy();spawnTimer=Math.max(.16,.88-wave*.045)*rand(.72,1.25);}
  const waveNow=1+Math.floor(kills/14);if(waveNow>wave){wave=waveNow;updateHud();}
- for(let i=enemies.length-1;i>=0;i--){const e=enemies[i],a=Math.atan2(player.y-e.y,player.x-e.x),d=Math.hypot(player.x-e.x,player.y-e.y);if(d>e.r+player.r+2){e.x+=Math.cos(a)*e.speed*dt;e.y+=Math.sin(a)*e.speed*dt;}else{e.attack-=dt;if(e.attack<=0&&invuln<=0){player.hp-=e.damage;invuln=.48;e.attack=.8;shake=5;burst(player.x,player.y,'#ff7777',7);if(player.hp<=0){player.hp=0;updateHud();endGame();return;}}}}
+ for(let i=enemies.length-1;i>=0;i--){const e=enemies[i],toX=player.x-e.x,toY=player.y-e.y,d=Math.hypot(toX,toY)||1;let steerX=toX/d,steerY=toY/d;let sepX=0,sepY=0;for(let j=0;j<enemies.length;j++){if(i===j)continue;const other=enemies[j],sx=e.x-other.x,sy=e.y-other.y,sd=Math.hypot(sx,sy);if(sd>0&&sd<e.r+other.r+13){const force=(e.r+other.r+13-sd)/(e.r+other.r+13);sepX+=sx/sd*force;sepY+=sy/sd*force;}}steerX+=sepX*1.35;steerY+=sepY*1.35;const sl=Math.hypot(steerX,steerY)||1;steerX/=sl;steerY/=sl;if(d>e.r+player.r+2){moveWithWalls(e,steerX*e.speed*dt,steerY*e.speed*dt);}else{e.attack-=dt;if(e.attack<=0&&invuln<=0){player.hp-=e.damage;invuln=.48;e.attack=.8;shake=5;burst(player.x,player.y,'#ff7777',7);if(player.hp<=0){player.hp=0;updateHud();endGame();return;}}}}
  for(let i=bullets.length-1;i>=0;i--){const b=bullets[i];b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;let hit=false;for(let j=enemies.length-1;j>=0;j--){const e=enemies[j];if(dist2(b,e)<(b.r+e.r)**2){e.hp-=b.damage;burst(b.x,b.y,'#ffe29b',3);hit=true;if(e.hp<=0){orbs.push({x:e.x,y:e.y,r:6,value:e.value});burst(e.x,e.y,e.color,9);enemies.splice(j,1);kills++;if(kills%14===0)wave++;updateHud();}break;}}if(hit||b.life<=0||b.x< -20||b.x>W+20||b.y< -20||b.y>H+20)bullets.splice(i,1);}
  for(let i=orbs.length-1;i>=0;i--){const o=orbs[i],d=Math.hypot(player.x-o.x,player.y-o.y);if(d<115&&d>1){o.x+=(player.x-o.x)/d*260*dt;o.y+=(player.y-o.y)/d*260*dt;}if(d<player.r+o.r+5){const val=o.value;orbs.splice(i,1);gainXp(val);}}
  for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=Math.pow(.08,dt);p.vy*=Math.pow(.08,dt);p.life-=dt;if(p.life<=0)particles.splice(i,1);}
@@ -117,11 +123,14 @@ function draw(){
  const grid=48,ox=-(player.x%grid),oy=-(player.y%grid);ctx.strokeStyle='#ffffff09';ctx.lineWidth=1;ctx.beginPath();for(let x=ox;x<W;x+=grid){ctx.moveTo(x,0);ctx.lineTo(x,H);}for(let y=oy;y<H;y+=grid){ctx.moveTo(0,y);ctx.lineTo(W,y);}ctx.stroke();
  // Sparse ground details are deterministic and cheap.
  for(let i=0;i<24;i++){const x=((i*173+Math.floor(player.x*.12))%W+W)%W,y=((i*97+Math.floor(player.y*.12))%H+H)%H;ctx.fillStyle='#a5bd8b12';ctx.fillRect(x,y,2,2);}
+ for(const wall of walls){ctx.fillStyle='#0007';ctx.fillRect(wall.x+4,wall.y+6,wall.w,wall.h);ctx.fillStyle='#59665a';ctx.fillRect(wall.x,wall.y,wall.w,wall.h);ctx.fillStyle='#778578';ctx.fillRect(wall.x+2,wall.y+2,wall.w-4,Math.min(5,wall.h-4));ctx.strokeStyle='#303c32';ctx.lineWidth=2;ctx.strokeRect(wall.x,wall.y,wall.w,wall.h);ctx.beginPath();for(let x=wall.x+18;x<wall.x+wall.w;x+=26){ctx.moveTo(x,wall.y+6);ctx.lineTo(x,wall.y+wall.h-5);}ctx.stroke();}
  for(const o of orbs){ctx.fillStyle='#b6f36b';ctx.shadowColor='#b6f36b';ctx.shadowBlur=10;ctx.beginPath();ctx.arc(o.x,o.y,o.r,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;}
  for(const b of bullets){ctx.fillStyle='#ffe29b';ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,Math.PI*2);ctx.fill();}
  for(const e of enemies){ctx.fillStyle='#0005';ctx.beginPath();ctx.ellipse(e.x,e.y+e.r*.72,e.r*.9,e.r*.42,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=e.color;ctx.beginPath();ctx.arc(e.x,e.y,e.r,0,Math.PI*2);ctx.fill();ctx.fillStyle='#263323';ctx.beginPath();ctx.arc(e.x-e.r*.3,e.y-e.r*.15,2.4,0,Math.PI*2);ctx.arc(e.x+e.r*.3,e.y-e.r*.15,2.4,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.fillRect(e.x-e.r,e.y-e.r-7,e.r*2,3);ctx.fillStyle='#ff6969';ctx.fillRect(e.x-e.r,e.y-e.r-7,e.r*2*clamp(e.hp/e.maxHp,0,1),3);}
  for(const p of particles){ctx.globalAlpha=clamp(p.life/p.max,0,1);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;
- ctx.save();ctx.translate(player.x,player.y);ctx.rotate(player.angle);ctx.fillStyle='#0005';ctx.beginPath();ctx.ellipse(0,12,15,7,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=invuln>0&&Math.floor(worldTime*22)%2?'#ffffff':'#e6d5ad';ctx.beginPath();ctx.arc(0,0,player.r,0,Math.PI*2);ctx.fill();ctx.fillStyle='#3c513c';ctx.fillRect(3,-5,19,10);ctx.fillStyle='#b6f36b';ctx.beginPath();ctx.arc(0,0,5,0,Math.PI*2);ctx.fill();ctx.restore();
+ ctx.save();ctx.translate(player.x,player.y);ctx.rotate(player.angle);const flash=invuln>0&&Math.floor(worldTime*22)%2;ctx.fillStyle='#0007';ctx.beginPath();ctx.ellipse(0,13,13,6,0,0,Math.PI*2);ctx.fill();
+ // Survivor silhouette: boots, legs, jacket, backpack, head and rifle.
+ const stride=Math.sin(worldTime*11)*Math.min(2.2,Math.hypot(player.vx,player.vy)/90);ctx.strokeStyle='#27342c';ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-4,5);ctx.lineTo(-6+stride,12);ctx.moveTo(4,5);ctx.lineTo(6-stride,12);ctx.stroke();ctx.fillStyle='#394b3c';ctx.fillRect(-8,-7,16,16);ctx.fillStyle='#65745a';ctx.fillRect(-6,-5,12,10);ctx.fillStyle='#5a4432';ctx.fillRect(-11,-5,5,11);ctx.fillStyle='#c9a77d';ctx.beginPath();ctx.arc(0,-10,6.5,0,Math.PI*2);ctx.fill();ctx.fillStyle='#302e27';ctx.beginPath();ctx.arc(-1,-13,6,Math.PI,Math.PI*2);ctx.fill();ctx.fillStyle='#1c2721';ctx.fillRect(5,-3,17,5);ctx.fillStyle='#9aa58d';ctx.fillRect(12,-2,7,3);ctx.fillStyle=flash?'#fff':'#b6f36b';ctx.beginPath();ctx.arc(0,-10,1.5,0,Math.PI*2);ctx.fill();ctx.restore();
  if(shake>0){/* shake is intentionally visual-only; simulation stays stable */}
 }
 function loop(t){if(state!=='playing')return;const dt=Math.min(.033,Math.max(0,(t-last)/1000||0));last=t;update(dt);if(state==='playing'){draw();raf=requestAnimationFrame(loop);}}
