@@ -137,6 +137,7 @@ joyEl.addEventListener('pointerdown',e=>{e.preventDefault();joy.id=e.pointerId;j
 const fire=$('fire');fire.addEventListener('pointerdown',e=>{e.preventDefault();fire.setPointerCapture(e.pointerId);fire.dataset.down='1';});function fireEnd(){fire.dataset.down='0';}fire.addEventListener('pointerup',fireEnd);fire.addEventListener('pointercancel',fireEnd);fire.addEventListener('lostpointercapture',fireEnd);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='playing')pause();});
 document.addEventListener('contextmenu',e=>e.preventDefault());
+reset();
 draw();
 })();
 </script>
