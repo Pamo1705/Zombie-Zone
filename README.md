@@ -31,8 +31,11 @@ Alternativ kannst du das Repository über GitHub Pages veröffentlichen: **Setti
 - Projektile werden von Mauern gestoppt – nutze sie als Deckung.
 - Normale Zombies und stärkere Brutes mit mehr Lebenspunkten.
 - Treffer, Lebensanzeige, Gegner-Lebensbalken und Trefferpartikel.
-- XP-Kugeln einsammeln, Level aufsteigen und aus zufälligen Verbesserungen wählen.
-- Schaden, Feuerrate, Bewegung, Projektiltempo und maximales Leben verbessern.
+- Jeder besiegte Zombie lässt XP-Kugeln fallen: einsammeln, Level aufsteigen und bei jedem Level-up eine von drei zufälligen Verbesserungen wählen.
+- Automatischer Raketenwerfer mit zielsuchenden Raketen und Flächenschaden.
+- Rotierende Sägeblätter, die Zombies in deiner Nähe automatisch verletzen.
+- Defensive Upgrades: Energieschild, Schadensreduzierung durch Rüstung, Lebensregeneration und zusätzliche maximale Lebenspunkte.
+- Schaden, Feuerrate, Bewegung, Projektiltempo, Raketen, Sägeblätter und Verteidigung verbessern.
 - Die Gegnerwellen werden mit der Zeit schwieriger.
 
 ## Technik & Performance
