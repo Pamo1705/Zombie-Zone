@@ -114,7 +114,7 @@ const reverseTranslations=Object.fromEntries(Object.entries(translations).map(([
 function applyLanguage(){
  const dict=language==='en'?translations:reverseTranslations;
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
- let node;while(node=walker.nextNode()){const raw=node.nodeValue,trim=raw.trim();if(dict[trim])node.nodeValue=raw.replace(trim,dict[trim]);}
+ let node;while(node=walker.nextNode()){const raw=node.nodeValue,trim=raw.trim();if(dict[trim]&&dict[trim]!==trim)node.nodeValue=raw.replace(trim,dict[trim]);}
  document.documentElement.lang=language;
  const sel=$('languageSelect');if(sel)sel.value=language;
 }
