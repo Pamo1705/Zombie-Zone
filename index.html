@@ -25,7 +25,7 @@ h1,h2,p{margin-top:0}p{color:#c2d0c3;line-height:1.55}.primary{border:0;border-r
 .playNote{font-size:14px;color:#d0ddcf;line-height:1.6;margin:20px auto 8px;max-width:430px}.controls{display:none}
 #upgradeChoices{display:grid;gap:10px;margin-top:18px}.upgrade{padding:14px;text-align:left;border:1px solid #b6f36b55;background:#b6f36b12;border-radius:13px;color:white;cursor:pointer}.upgrade b{display:block;color:var(--lime);font-size:15px;margin-bottom:4px}.upgrade span{font-size:13px;color:#c5d3c7}
 
-#creatorTag{display:none;position:fixed;z-index:7;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));pointer-events:auto;background:#101812ef;border:1px solid #b6f36b99;color:#d9ffad;border-radius:10px;padding:7px 11px;font-size:12px;font-weight:1000;letter-spacing:.08em;box-shadow:0 3px 14px #0008;cursor:pointer}
+#creatorTag{display:none;position:fixed;z-index:10;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));pointer-events:none;background:#101812ef;border:1px solid #b6f36b99;color:#d9ffad;border-radius:10px;padding:7px 11px;font-size:12px;font-weight:1000;letter-spacing:.08em;box-shadow:0 3px 14px #0008;cursor:pointer}
 #adminScreen{z-index:9}.adminPanel{width:min(480px,100%);text-align:left}.adminPanel h2{color:var(--lime);text-align:center}.adminField{display:grid;grid-template-columns:1fr auto;gap:7px;align-items:center;margin:15px 0}.adminField label{font-weight:800;font-size:13px}.adminField output{color:var(--lime);font-weight:900;font-variant-numeric:tabular-nums}.adminField input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--lime);touch-action:pan-x}.adminActions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}.adminStatus{min-height:20px;text-align:center;color:var(--lime);font-size:12px;margin:10px 0}#adminCode{width:100%;background:#0d1710;border:1px solid #ffffff35;border-radius:11px;color:white;padding:13px;font-size:20px;text-align:center;letter-spacing:.3em}
 .hidden{display:none!important}.subtle{font-size:12px;color:#95a696;margin-top:16px}
 @media(pointer:coarse),(max-width:760px){#joystick,#fire{display:block}.hint{display:none}.chip{padding:6px 9px;min-width:64px}.chip b{font-size:15px}.health{width:min(155px,38vw)}}
@@ -60,7 +60,7 @@ h1,h2,p{margin-top:0}p{color:#c2d0c3;line-height:1.55}.primary{border:0;border-r
 <div class="adminField"><label for="xpMultiplier">XP-Multiplikator</label><output id="xpValue">1.0×</output><input id="xpMultiplier" type="range" min="1" max="10" step=".5" value="1"></div>
 <div class="adminField"><label for="coinMultiplier">Münzen-Multiplikator</label><output id="coinValue">1.0×</output><input id="coinMultiplier" type="range" min="1" max="10" step=".5" value="1"></div>
 <label style="display:flex;align-items:center;gap:10px;margin:14px 0;font-weight:800"><input id="godMode" type="checkbox" style="width:20px;height:20px;accent-color:var(--lime)"> Unverwundbarkeit</label>
-<div class="adminActions"><button class="primary" id="unlockEverything" style="margin:0">ALLES FREISCHALTEN</button><button class="secondary" id="adminClose">SCHLIESSEN</button></div></div><div class="adminStatus" id="adminStatus"></div></div></section>
+<div class="adminActions"><button class="primary" id="unlockEverything" style="margin:0">ALLES FREISCHALTEN</button><button class="secondary" id="adminClose">SCHLIESSEN</button><button class="secondary" id="resetDataBtn" style="grid-column:1/-1;border-color:#ff666688;color:#ff9999">DATEN ZURÜCKSETZEN</button></div></div><div class="adminStatus" id="adminStatus"></div></div></section>
 <section class="overlay" id="startScreen">
  <div class="panel">
   <div class="eyebrow">Ein letzter Tag in der Quarantänezone</div><div class="logo">ZOMBIE<br>ZONE</div>
@@ -179,13 +179,14 @@ let lastTouchEnd=0;document.addEventListener('touchend',e=>{const now=Date.now()
 
 loadSave();sessionBaseSave={coins,ownedThemes:[...ownedThemes],ownedSkins:[...ownedSkins],equippedTheme,equippedSkin,adminUnlocked,damageMultiplier,speedMultiplier,xpMultiplier,coinMultiplier,godMode};refreshWallet();reset();
 function syncAdminUI(){for(const [id,val,out] of [['damageMultiplier',damageMultiplier,'damageValue'],['speedMultiplier',speedMultiplier,'speedValue'],['xpMultiplier',xpMultiplier,'xpValue'],['coinMultiplier',coinMultiplier,'coinValue']]){$(id).value=val;$(out).textContent=Number(val).toFixed(1)+'×';}$('godMode').checked=godMode;$('adminLogin').classList.toggle('hidden',adminUnlocked);$('adminTools').classList.toggle('hidden',!adminUnlocked);}
-$('creatorTag').addEventListener('click',()=>{syncAdminUI();$('adminStatus').textContent='';$('adminScreen').classList.remove('hidden');});
-function refreshAdminTag(){$('creatorTag').style.display=adminUnlocked?'block':'none';}
+function refreshAdminTag(){$('creatorTag').style.display=$('adminScreen').classList.contains('hidden')?'none':'block';}
+$('adminMenuBtn').addEventListener('click',()=>{syncAdminUI();$('adminStatus').textContent='';$('adminScreen').classList.remove('hidden');refreshAdminTag();});
 refreshAdminTag();
 $('adminLoginBtn').addEventListener('click',()=>{if($('adminCode').value==='7266'){adminUnlocked=true;save();syncAdminUI();refreshAdminTag();$('adminStatus').textContent='Admin-Zugriff aktiviert!';$('adminCode').value='';}else{$('adminStatus').textContent='Falscher Code.';$('adminCode').value='';}});
 $('adminCode').addEventListener('keydown',e=>{if(e.key==='Enter')$('adminLoginBtn').click();});
-$('adminClose').addEventListener('click',()=>$('adminScreen').classList.add('hidden'));
-$('adminScreen').addEventListener('click',e=>{if(e.target===$('adminScreen'))$('adminScreen').classList.add('hidden');});
+$('adminClose').addEventListener('click',()=>{$('adminScreen').classList.add('hidden');refreshAdminTag();});
+$('adminScreen').addEventListener('click',e=>{if(e.target===$('adminScreen')){$('adminScreen').classList.add('hidden');refreshAdminTag();}});
+$('resetDataBtn').addEventListener('click',()=>{const b=$('resetDataBtn');if(b.dataset.confirm!=='yes'){b.dataset.confirm='yes';b.textContent='WIRKLICH ALLES LÖSCHEN?';$('adminStatus').textContent='Noch einmal klicken, um alle gespeicherten Daten zu löschen.';return;}try{localStorage.removeItem('zombieZoneSave');}catch{}location.reload();});
 $('damageMultiplier').addEventListener('input',e=>{damageMultiplier=Number(e.target.value);$('damageValue').textContent=damageMultiplier.toFixed(1)+'×';save();});
 $('speedMultiplier').addEventListener('input',e=>{speedMultiplier=Number(e.target.value);$('speedValue').textContent=speedMultiplier.toFixed(1)+'×';save();});
 $('xpMultiplier').addEventListener('input',e=>{xpMultiplier=Number(e.target.value);$('xpValue').textContent=xpMultiplier.toFixed(1)+'×';save();});
